@@ -86,6 +86,9 @@ library
     include-dirs:     cbits
     cc-options:       -DSQLITE_DEFAULT_MEMSTATUS=0
     if flag(commoncrypto) || flag(openssl) || flag(tomcrypt)
+      cc-options: -DSQLITE_EXTRA_INIT=sqlcipher_extra_init
+                  -DSQLITE_EXTRA_INIT_MUTEXED=sqlcipher_extra_init
+                  -DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown
       cc-options: -DSQLITE_TEMP_STORE=2
                   -DSQLITE_HAS_CODEC
 
