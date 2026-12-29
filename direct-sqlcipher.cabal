@@ -90,15 +90,13 @@ library
                   -DSQLITE_EXTRA_INIT_MUTEXED=sqlcipher_extra_init
                   -DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown
                   -DSQLCIPHER_OMIT_DEFAULT_LOGGING
+                  -DSQLCIPHER_OMIT_LOG_DEVICE
                   -DSQLCIPHER_OMIT_DLLMAIN
       cc-options: -DSQLITE_TEMP_STORE=2
                   -DSQLITE_HAS_CODEC
 
     if !os(windows) && !os(android)
       extra-libraries: pthread
-
-    if os(android)
-      cc-options: -DSQLCIPHER_OMIT_LOG_DEVICE
 
     if flag(fulltextsearch)
       cc-options: -DSQLITE_ENABLE_FTS3 -DSQLITE_ENABLE_FTS3_PARENTHESIS
