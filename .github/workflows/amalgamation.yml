@@ -1,0 +1,14 @@
+name: amalgamation
+
+on: [pull_request, push]
+
+jobs:
+  amalgamation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          submodules: true
+      - run: sudo apt-get update && sudo apt-get install -y tcl
+      - run: bash -e scripts/make-sqlcipher.sh
+      - run: git diff --exit-code -- cbits/sqlite3.c cbits/sqlite3.h cbits/sqlite3ext.h
